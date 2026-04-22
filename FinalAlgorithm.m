@@ -2,9 +2,9 @@
 clc
 close all
 %% Confiugre Default Parameters
-roundingLevel = 2; %number of Sig Figs (P will be reduced by one since it is an order of magnitude smaller and will be noisier using the same scale
-desired_LLW = 4; % Target Linw Width
-desired_FS = 18; % Legend Font Size
+roundingLevel = 2; %number of Sig Figs (P will be reduced by one since it is an order of magnitude smalelr and will be noisier using the same scale
+desired_LLW = 4; % Target Line Width
+desired_FS = 22; % Target Font Size
 outfile = "results.xlsx";
 
 %Set the wavelengths of interest
@@ -40,6 +40,7 @@ set(groot, ...
     'defaultLegendFontSize',desired_FS, ...
     'defaultLegendFontSizeMode','manual' ...
     )
+
 %% Setup by importing raw data
 if ~exist('con_Table','var')
     LoadSamples %Load in the sample date
@@ -70,7 +71,7 @@ for sampleSetIndex = 1:4
 
     %Configure the output table
     sampleTags = sampleset{sampleSetIndex,2};
-    resSize = [length(sampleTags) + 1,19];
+    resSize = [length(sampleTags) + 1,19];    
     resCols = {'Sample',... 
         'S0', 'St', ...
         'N0', 'Nt', 'N1', 'Np', ...

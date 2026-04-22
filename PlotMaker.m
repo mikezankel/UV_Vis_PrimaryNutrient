@@ -3,8 +3,22 @@ if ~exist('mm10results','var')
 end
 % Get Current Line Weight, then change to desired
 desired_LLW = 4;
+desired_FS = 18;
 default_LLW = get(groot, 'defaultLineLineWidth');
+default_FS = get(groot, 'defaultLineLineWidth');
 set(groot, 'defaultLineLineWidth', desired_LLW);
+default_AFS = get(groot, 'defaultAxesFontSize');
+default_TFS = get(groot, 'defaultTextFontSize');
+default_LFS = get(groot, 'defaultLegendFontSize');
+default_TFM = get(groot, 'defaultTextFontSizeMode');
+default_LFM = get(groot, 'defaultLegendFontSizeMode');
+set(groot, ...
+    'defaultAxesFontSize',desired_FS, ...
+    'defaultTextFontSize',desired_FS, ...
+    'defaultTextFontSizeMode','manual', ...
+    'defaultLegendFontSize',desired_FS, ...
+    'defaultLegendFontSizeMode','manual' ...
+    )
 
 close all
 
@@ -24,8 +38,8 @@ substancesLocal = ["NH_4NO_3",...
     "Na_3PO_4",...
     "Fe EDTA",...
     "ZnSO_4"];
-MakePlot(substancesLocal, mm10results)
-AddMyBackground()
+f = MakePlot(substancesLocal, mm10results)
+AddMyBackground(f, 'All Compounds')
 
 %%
 substancesLocal = ["NH_4NO_3",...
@@ -44,10 +58,10 @@ substancesLocal = ["NH_4NO_3",...
     ...% "Na_3PO_4",...
     "Fe EDTA",...
     ];%"ZnSO_4"];
-MakePlotExp(substancesLocal, mm10results)
-AddMyBackground()
-MakePlot(substancesLocal, mm10results)
-AddMyBackground()
+f = MakePlotExp(substancesLocal, mm10results)
+AddMyBackground(f, "N Containing Compounds all Concentrations")
+f = MakePlot(substancesLocal, mm10results)
+AddMyBackground(f, "N Containing Compounds at 100 PPM")
 
 substancesLocal = [...% "NH_4NO_3",...
     ...% "(NH_4)_6Mo_7O_(24)",...
@@ -65,10 +79,10 @@ substancesLocal = [...% "NH_4NO_3",...
     ...% "Na_3PO_4",...
     ...% "Fe EDTA",...
     ];%"ZnSO_4"];
-MakePlotExp(substancesLocal, mm10results)
-AddMyBackground()
-MakePlot(substancesLocal, mm10results)
-AddMyBackground()
+f = MakePlotExp(substancesLocal, mm10results)
+AddMyBackground(f, "Select N Containing Compounds all Concentrations")
+f = MakePlot(substancesLocal, mm10results)
+AddMyBackground(f, "Select N Containing Compounds at 100 PPM")
 
 
 substancesLocal = [...% "NH_4NO_3",...
@@ -88,10 +102,10 @@ substancesLocal = [...% "NH_4NO_3",...
     ...% "Fe EDTA",...
     ];%"ZnSO_4"];
 
-MakePlotExp(substancesLocal, mm10results)
-AddMyBackground()
-MakePlot(substancesLocal, mm10results)
-AddMyBackground()
+f = MakePlotExp(substancesLocal, mm10results)
+AddMyBackground(f, "K Containing Compounds all Concentrations")
+f = MakePlot(substancesLocal, mm10results)
+AddMyBackground(f, "K Containing Compounds at 100 PPM")
 
 substancesLocal = [...% "NH_4NO_3",...
     ...% "(NH_4)_6Mo_7O_(24)",...
@@ -109,8 +123,10 @@ substancesLocal = [...% "NH_4NO_3",...
     "Na_3PO_4",...
     ...% "Fe EDTA",...
     ];%"ZnSO_4"];
-MakePlot(substancesLocal, mm10results)
-AddMyBackground()
+f = MakePlotExp(substancesLocal, mm10results)
+AddMyBackground(f, "P Containing Compounds all Concentrations")
+f = MakePlot(substancesLocal, mm10results)
+AddMyBackground(f, "P Containing Compounds at 100 PPM")
 
 substancesLocal = [...% "NH_4NO_3",...
     ...% "(NH_4)_6Mo_7O_(24)",...
@@ -126,35 +142,39 @@ substancesLocal = [...% "NH_4NO_3",...
     ...% "KNO_3",...
     ...% "Fe EDTA",...
     "ZnSO_4"];
-MakePlot(substancesLocal, mm10results)
-AddMyBackground()
+f = MakePlotExp(substancesLocal, mm10results)
+AddMyBackground(f, "S Containing Compounds all Concentrations")
+f = MakePlot(substancesLocal, mm10results)
+AddMyBackground(f, "S Containing Compounds at 100 PPM")
 
-MakePlotExp("KCl", mm10results)
-AddMyBackground()
-hold off
+f = MakePlotExp("KCl", mm10results)
+AddMyBackground(f, "KCl")
+
 %%
-figure()
-plot(hoagland.wavelengths, hoagland.noisyData(:,2))
+f = figure()
+plot(hoagland.wavelengths, hoagland.cleanedData(:,2))
 hold on
-plot(hoagland3.wavelengths, hoagland3.noisyData(:,2))
-plot(hoagland2.wavelengths, hoagland2.noisyData(:,2))
-AddMyBackground()
+plot(hoagland3.wavelengths, hoagland3.cleanedData(:,2))
+plot(hoagland2.wavelengths, hoagland2.cleanedData(:,2))
 xlabel("Wavelengths (nm)")
 ylabel("Absorbance")
 legend("Nominal", "Medium", "Dilute")
+AddMyBackground(f, "H1 Dilutions Absorption Spectra")
+hold off
 
-%%
-figure()
+
+f = figure()
 plot(hoagland.wavelengths, [0;diff(hoagland.noisyData(:,2))])
 hold on
 plot(hoagland3.wavelengths, [0;diff(hoagland3.noisyData(:,2))])
 plot(hoagland2.wavelengths, [0;diff(hoagland2.noisyData(:,2))])
-AddMyBackground()
 xlabel("Wavelengths (nm)")
 ylabel("Absorbance")
 legend("Nominal", "Medium", "Dilute")
+AddMyBackground(f, "H1 Dilutions Absorption Spectra Derivative")
+hold off
 
-function AddMyBackground()
+function AddMyBackground(f, title_text)
     hold on
     peaks = [192.5,192.7];
     xr = xregion(peaks);
@@ -173,7 +193,21 @@ function AddMyBackground()
     xr.FaceColor = "K"
     xr.DisplayName = "Ca";
     xlim([180,500])
+    title(title_text)
     hold off
+    exportgraphics(f, fullfile('images', strcat(title_text,'.emf')), 'ContentType', 'vector');
+    ylim_curr = ylim();
+    ylim([max(-0.2, ylim_curr(1)), min(max(0.2, ylim_curr(1) + 0.1), ylim_curr(2))]);
+    outpath = fullfile('images', 'zoom');
+    MakeDirIfNeeded(outpath);
+    exportgraphics(f, fullfile(outpath, strcat('zoom_', title_text,'.emf')), 'ContentType', 'vector')
 end
 
 set(groot, 'defaultLineLineWidth', default_LLW);
+set(groot, ...
+    'defaultAxesFontSize',default_AFS, ...
+    'defaultTextFontSize',default_TFS, ...
+    'defaultTextFontSizeMode',default_TFM, ...
+    'defaultLegendFontSize',default_LFS, ...
+    'defaultLegendFontSizeMode',default_LFM ...
+    )
